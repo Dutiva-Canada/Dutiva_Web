@@ -26,7 +26,7 @@ export default {
       blocks: [
         {
           type: 'p',
-          text: 'Data in transit: All communication between users and the Dutiva platform is encrypted using TLS 1.2 or higher. On TLS 1.3 connections, compatible browsers can negotiate hybrid post-quantum key exchange (X25519MLKEM768) with Dutiva’s production web edge and primary backend API edge. The hybrid design stays secure as long as at least one of its classical or post-quantum components remains unbroken. That protects traffic recorded today against future decryption. Older clients can still use classical key exchange, so use of the hybrid mechanism depends on the browser and network path.',
+          text: 'Data in transit: All communication between users and the Dutiva platform is encrypted using TLS 1.2 or higher. On TLS 1.3 connections, compatible browsers can negotiate hybrid post-quantum key exchange (X25519MLKEM768) with Dutiva’s production web edge and primary backend API edge. The hybrid design stays secure as long as at least one of its classical or post-quantum components remains unbroken. When the hybrid mechanism is used, that protects traffic recorded today against future decryption. Older clients can still use classical key exchange, so use of the hybrid mechanism depends on the browser and network path.',
         },
         {
           type: 'p',

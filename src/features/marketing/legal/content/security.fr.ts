@@ -26,7 +26,7 @@ export default {
       blocks: [
         {
           type: 'p',
-          text: 'Données en transit : toutes les communications entre les utilisateurs et la plateforme Dutiva sont chiffrées avec TLS 1.2 ou une version supérieure. Sur les connexions TLS 1.3, les navigateurs compatibles peuvent négocier un échange de clés hybride post-quantique (X25519MLKEM768) avec la périphérie Web publique et la périphérie API principale de Dutiva. Cette conception hybride demeure sûre tant qu’au moins l’une de ses composantes, classique ou post-quantique, n’est pas compromise. Elle protège donc le trafic enregistré aujourd’hui contre un déchiffrement futur. Les anciens clients peuvent encore utiliser l’échange de clés classique; l’utilisation du mécanisme hybride dépend donc du navigateur et du chemin réseau.',
+          text: 'Données en transit : toutes les communications entre les utilisateurs et la plateforme Dutiva sont chiffrées avec TLS 1.2 ou une version supérieure. Sur les connexions TLS 1.3, les navigateurs compatibles peuvent négocier un échange de clés hybride post-quantique (X25519MLKEM768) avec la périphérie Web publique et la périphérie API principale de Dutiva. Cette conception hybride demeure sûre tant qu’au moins l’une de ses composantes, classique ou post-quantique, n’est pas compromise. Lorsque ce mécanisme hybride est utilisé, il protège donc le trafic enregistré aujourd’hui contre un déchiffrement futur. Les logiciels clients plus anciens peuvent encore utiliser l’échange de clés classique; l’utilisation du mécanisme hybride dépend donc du navigateur et du chemin réseau.',
         },
         {
           type: 'p',

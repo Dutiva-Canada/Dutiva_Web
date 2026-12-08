@@ -41,8 +41,10 @@ describe('policy content collection', () => {
         .join('\n') ?? ''
 
     expect(text(en)).toContain('X25519MLKEM768')
+    expect(text(en)).toContain('When the hybrid mechanism is used')
     expect(text(en)).toContain('depends on the browser and network path')
     expect(text(fr)).toContain('X25519MLKEM768')
+    expect(text(fr)).toContain('Lorsque ce mécanisme hybride est utilisé')
     expect(text(fr)).toContain('dépend donc du navigateur et du chemin réseau')
     expect(`${text(en)}\n${text(fr)}`).not.toMatch(
       /end-to-end post-quantum|post-quantique de bout en bout/i,
