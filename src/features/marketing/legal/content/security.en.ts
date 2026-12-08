@@ -2,7 +2,7 @@ import type { PolicyEdition } from '../policyContent'
 
 export default {
   title: 'Security Overview',
-  lastUpdated: 'July 15, 2026',
+  lastUpdated: 'December 8, 2026',
   effectiveDate: 'June 1, 2026',
   callout: [
     'Dutiva Canada Inc. takes the security of customer data seriously. This overview describes the security controls, infrastructure design, encryption practices, access management, vulnerability management, and incident response capabilities in place to protect the Dutiva platform and the data you entrust to us.',
@@ -26,11 +26,11 @@ export default {
       blocks: [
         {
           type: 'p',
-          text: 'Data in transit: All communication between users and the Dutiva platform is encrypted using TLS 1.2 or higher. This includes web application traffic, API calls, and communication between platform components.',
+          text: 'Data in transit: All communication between users and the Dutiva platform is encrypted using TLS 1.2 or higher. On TLS 1.3 connections, compatible browsers can negotiate hybrid post-quantum key exchange (X25519MLKEM768) with Dutiva’s production web edge and primary backend API edge. The hybrid design stays secure as long as at least one of its classical or post-quantum components remains unbroken. When the hybrid mechanism is used, that protects traffic recorded today against future decryption. Older clients can still use classical key exchange, so use of the hybrid mechanism depends on the browser and network path.',
         },
         {
           type: 'p',
-          text: 'Data at rest: User data stored in Supabase databases is encrypted at rest using AES-256 encryption. Generated documents, workspace data, and account information are stored in encrypted form.',
+          text: 'Data at rest: User data stored in production databases is encrypted at rest using AES-256 encryption. Generated documents, workspace data, and account information are stored in encrypted form. AES-256 remains appropriate through the post-quantum transition; the migration concern is primarily public-key exchange and signatures, not symmetric storage encryption.',
         },
         {
           type: 'p',

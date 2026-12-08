@@ -36,6 +36,12 @@ the marketing and app surfaces showed zero console violations.
 | `Document-Policy` / `Integrity-Policy`       | Experimental scanner checklists; no product need yet.                                                |
 | Removing `Server: Vercel`                    | Injected by the platform; not overridable from `vercel.json`.                                        |
 
+## Transport key exchange
+
+HTTP headers do not control TLS key exchange. The production hybrid
+post-quantum TLS posture, verification command, cron pipeline, and provider
+boundaries live in [POST_QUANTUM_CRYPTOGRAPHY.md](POST_QUANTUM_CRYPTOGRAPHY.md).
+
 ## Crawler-invented `/support@dutiva.ca`
 
 JSON-LD `Organization.email` is `mailto:support@dutiva.ca`. Some scanners

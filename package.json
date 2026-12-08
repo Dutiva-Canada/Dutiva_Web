@@ -22,6 +22,7 @@
     "test:e2e:auth": "node e2e/auth/run-or-skip.mjs",
     "check:migrations": "node scripts/check-migrations.mjs",
     "check:rls": "node scripts/check-rls.mjs",
+    "check:post-quantum": "node scripts/check-post-quantum-tls.mjs",
     "auth:email-templates": "node scripts/apply-auth-email-templates.mjs",
     "check:facts": "node scripts/check-canonical-facts.mjs",
     "check:message-scopes": "node scripts/check-message-scopes.mjs",
