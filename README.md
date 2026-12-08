@@ -124,6 +124,14 @@ no DOM/input/token/storage capture, no persistent id. Inert in dev and tests.
 Full privacy rationale and source-map handling in
 [docs/ERROR_REPORTING.md](docs/ERROR_REPORTING.md).
 
+## Post-quantum transport security
+
+The production web and backend API edges can negotiate hybrid post-quantum
+TLS (`X25519MLKEM768`) with compatible clients. Verify the live edges with
+`npm run check:post-quantum` (network-bound, not part of the commit gate).
+Scope, limits, and the failure runbook are in
+[docs/POST_QUANTUM_CRYPTOGRAPHY.md](docs/POST_QUANTUM_CRYPTOGRAPHY.md).
+
 ## Export protection
 
 Every export (Document Studio PDF/Word, "Copy link", the Advisor memory

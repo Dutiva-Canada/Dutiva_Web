@@ -2,76 +2,56 @@ import type { PolicyEdition } from '../policyContent'
 
 export default {
   title: 'Aperçu de la sécurité',
-  lastUpdated: '1 juin 2026',
+  lastUpdated: '8 décembre 2026',
   effectiveDate: '1 juin 2026',
   callout: [
-    "Dutiva Canada Inc. s’engage à protéger les données de nos clients avec les plus hauts standards de sécurité de l’industrie. Cette page décrit nos mesures de sécurité techniques et organisationnelles.",
+    'Dutiva Canada Inc. prend la sécurité des données de ses clients au sérieux. Cet aperçu décrit les contrôles de sécurité, la conception de l’infrastructure, les pratiques de chiffrement, la gestion des accès, la gestion des vulnérabilités et les capacités de réponse aux incidents en place pour protéger la plateforme Dutiva et les données qui nous sont confiées.',
   ],
   sections: [
     {
-      title: '1. Infrastructure et hébergement',
+      title: '1. Sécurité de l’infrastructure',
       blocks: [
         {
           type: 'p',
-          text: 'Notre plateforme est hébergée sur des infrastructures cloud certifiées SOC 2 Type II, avec des centres de données situés en Amérique du Nord. Nous utilisons une architecture multi-locataire sécurisée avec isolation stricte des données entre les clients.',
+          text: 'Dutiva est hébergée sur Vercel (interface et livraison périphérique) et Supabase (base de données, authentification et API principale). Les deux plateformes reposent sur de grands fournisseurs d’infrastructure cloud qui appliquent des contrôles physiques et réseau reconnus, notamment la redondance géographique, l’atténuation des attaques DDoS et la surveillance de l’infrastructure.',
         },
         {
-          type: 'li',
-          text: 'Redondance géographique des données avec réplication en temps réel',
-        },
-        {
-          type: 'li',
-          text: "Surveillance continue 24/7/365 de l’infrastructure",
-        },
-        {
-          type: 'li',
-          text: "Pare-feu d’application web (WAF) et protection DDoS",
+          type: 'p',
+          text: 'L’infrastructure de production est séparée logiquement des environnements de développement et d’essai. L’accès aux systèmes de production est limité au personnel autorisé selon le besoin de connaître.',
         },
       ],
     },
     {
-      title: '2. Chiffrement des données',
+      title: '2. Chiffrement',
       blocks: [
         {
           type: 'p',
-          text: 'Toutes les données sont chiffrées au repos et en transit en utilisant des protocoles de chiffrement de niveau bancaire.',
+          text: 'Données en transit : toutes les communications entre les utilisateurs et la plateforme Dutiva sont chiffrées avec TLS 1.2 ou une version supérieure. Sur les connexions TLS 1.3, les navigateurs compatibles peuvent négocier un échange de clés hybride post-quantique (X25519MLKEM768) avec la périphérie Web publique et la périphérie API principale de Dutiva. Cette conception hybride demeure sûre tant qu’au moins l’une de ses composantes, classique ou post-quantique, n’est pas compromise. Elle protège donc le trafic enregistré aujourd’hui contre un déchiffrement futur. Les anciens clients peuvent encore utiliser l’échange de clés classique; l’utilisation du mécanisme hybride dépend donc du navigateur et du chemin réseau.',
         },
         {
-          type: 'li',
-          text: 'Chiffrement au repos : AES-256 pour toutes les données stockées',
+          type: 'p',
+          text: 'Données au repos : les données des utilisateurs stockées dans les bases de données de production sont chiffrées au repos avec AES-256. Les documents générés, les données de l’espace de travail et les renseignements de compte sont conservés sous forme chiffrée. AES-256 demeure approprié pendant la transition post-quantique; l’enjeu de migration concerne surtout l’échange de clés publiques et les signatures, non le chiffrement symétrique du stockage.',
         },
         {
-          type: 'li',
-          text: 'Chiffrement en transit : TLS 1.3 pour toutes les connexions',
-        },
-        {
-          type: 'li',
-          text: 'Gestion sécurisée des clés de chiffrement avec rotation régulière',
+          type: 'p',
+          text: 'Communications avec les API d’IA : les données transmises aux fournisseurs de services d’IA le sont par des canaux chiffrés. Nous ne transmettons pas de données personnelles sensibles sur les employés aux fournisseurs d’IA au-delà de ce qu’exige le flux de travail et le modèle utilisé.',
         },
       ],
     },
     {
-      title: "3. Contrôles d’accès",
+      title: '3. Contrôles d’accès',
       blocks: [
         {
           type: 'p',
-          text: 'Nous appliquons le principe du moindre privilège pour tous les accès aux systèmes et aux données.',
+          text: 'Authentification : Dutiva utilise Supabase Auth, qui prend en charge l’authentification par courriel et mot de passe avec vérification du courriel, ainsi que des flux OAuth lorsqu’ils sont configurés. Les mots de passe sont stockés sous forme de hachages bcrypt.',
         },
         {
-          type: 'li',
-          text: 'Authentification multi-facteurs (MFA) obligatoire pour tout le personnel',
+          type: 'p',
+          text: 'Autorisation : l’accès aux données est appliqué par des politiques de sécurité au niveau des lignes (RLS) dans la base de données. Les utilisateurs ne peuvent accéder qu’aux données de leur propre compte ou organisation. L’accès du personnel de Dutiva aux données clients est restreint et consigné.',
         },
         {
-          type: 'li',
-          text: "Contrôles d’accès basés sur les rôles (RBAC) granulaires",
-        },
-        {
-          type: 'li',
-          text: "Journal d’audit complet de toutes les activités d’accès",
-        },
-        {
-          type: 'li',
-          text: 'Révision trimestrielle des accès et révocation automatique',
+          type: 'p',
+          text: 'Accès interne : l’accès interne aux systèmes de production et aux données clients est limité au personnel autorisé et exige l’authentification multifactorielle lorsqu’elle est prise en charge. Les droits d’accès sont revus périodiquement et révoqués rapidement lorsqu’ils ne sont plus nécessaires.',
         },
       ],
     },
@@ -80,23 +60,15 @@ export default {
       blocks: [
         {
           type: 'p',
-          text: 'Notre programme de gestion des vulnérabilités comprend des évaluations régulières et des tests de sécurité continus.',
+          text: 'Dutiva utilise l’analyse automatisée des dépendances pour repérer les vulnérabilités connues dans les dépendances de la plateforme. Les mises à jour de sécurité sont appliquées par ordre de priorité, les vulnérabilités critiques étant traitées rapidement.',
         },
         {
-          type: 'li',
-          text: "Analyses automatisées de vulnérabilités sur le code et l’infrastructure",
+          type: 'p',
+          text: 'Nous utilisons des tests statiques de sécurité applicative (SAST) et la détection de secrets dans le pipeline de développement afin de repérer les problèmes avant que le code n’atteigne la production.',
         },
         {
-          type: 'li',
-          text: "Tests d’intrusion annuels par des tiers indépendants",
-        },
-        {
-          type: 'li',
-          text: 'Programme de primes aux bogues (bug bounty) pour la communauté',
-        },
-        {
-          type: 'li',
-          text: 'Délai de correction : critique (24h), élevée (7 jours), moyenne (30 jours)',
+          type: 'p',
+          text: 'Les tests d’intrusion font partie de notre feuille de route de sécurité. Nous publierons des résumés des résultats lorsque des évaluations par des tiers auront été réalisées.',
         },
       ],
     },
@@ -105,44 +77,46 @@ export default {
       blocks: [
         {
           type: 'p',
-          text: 'Nous maintenons un plan de réponse aux incidents détaillé avec des procédures documentées pour détecter, analyser, contenir et remédier aux incidents de sécurité.',
+          text: 'Dutiva maintient une politique de réponse aux incidents et aux atteintes couvrant la détection, le confinement, l’éradication, la notification et l’examen après incident. Les incidents de sécurité mettant en cause des données personnelles sont traités conformément à la LPRPDE, à la Loi 25 du Québec et à notre politique publique de réponse aux incidents et aux atteintes.',
         },
         {
           type: 'p',
           text: 'Pour signaler une vulnérabilité, écrivez à security@dutiva.ca. Nous visons à accuser réception des signalements promptement, conformément à nos cibles de première réponse publiées, et à vous tenir informé de notre enquête. Nous n’offrons pas actuellement de programme formel de primes aux bogues, mais nous apprécions la divulgation responsable.',
         },
+      ],
+    },
+    {
+      title: '6. IA et sécurité du traitement des données',
+      blocks: [
         {
-          type: 'li',
-          text: 'Équipe de réponse aux incidents disponible 24h/24, 7j/7',
+          type: 'p',
+          text: 'Les demandes envoyées au conseiller Dutiva et au générateur de documents sont traitées au moyen d’API d’IA tierces. Nous réduisons les données transmises aux fournisseurs d’IA au minimum requis pour la demande. Nous n’envoyons pas de numéros d’assurance sociale, de dossiers médicaux, de données complètes de paiement ni d’autres données hautement sensibles aux API d’IA.',
         },
         {
-          type: 'li',
-          text: 'Notification aux clients dans les 72 heures en cas de violation de données',
-        },
-        {
-          type: 'li',
-          text: 'Tests annuels du plan de réponse aux incidents',
+          type: 'p',
+          text: 'Les fournisseurs d’API d’IA que nous utilisons se sont engagés, aux termes de leurs conditions d’API respectives, à ne pas utiliser les données transmises pour entraîner leurs modèles de fondation. Nous maintenons des ententes de traitement des données avec nos fournisseurs d’IA lorsqu’elles sont disponibles.',
         },
       ],
     },
     {
-      title: '6. Feuille de route de conformité',
+      title: '7. Feuille de route de conformité',
       blocks: [
         {
           type: 'p',
-          text: "Dutiva s’engage à obtenir et maintenir les certifications de conformité reconnues de l’industrie.",
+          text: 'Dutiva travaille vers une conformité SOC 2 Type II. Nous mettrons cette page à jour au fur et à mesure que les étapes de conformité seront franchies. Notre programme de sécurité actuel s’appuie sur les critères des services de confiance SOC 2 (sécurité, disponibilité, confidentialité et vie privée) comme cadre.',
         },
         {
-          type: 'li',
-          text: "Certification SOC 2 Type II : en cours d’audit, prévue pour 2026",
+          type: 'p',
+          text: 'Les clients d’affaires qui ont besoin de réponses à un questionnaire de sécurité, d’une entente de traitement des données ou de preuves de contrôles précis peuvent écrire à security@dutiva.ca.',
         },
+      ],
+    },
+    {
+      title: '8. Contact',
+      blocks: [
         {
-          type: 'li',
-          text: 'Conformité PIPEDA et Loi 25 du Québec : pleinement conforme',
-        },
-        {
-          type: 'li',
-          text: 'Questions de sécurité : security@dutiva.ca',
+          type: 'p',
+          text: 'Questions de sécurité et signalements de vulnérabilités : security@dutiva.ca. Questions sur la vie privée et le traitement des données : privacy@dutiva.ca. Questions générales : support@dutiva.ca.',
         },
       ],
     },

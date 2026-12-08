@@ -1,4 +1,5 @@
 import { bi } from '@/i18n/core'
+import { localDatePlusDaysISO } from '@/lib/format'
 import { DEFAULT_CATEGORY_RULES } from './defaultCategoryRules'
 import { entity } from './fixtureStructure'
 import type { FinanceWorkspaceState } from './types'
@@ -19,10 +20,11 @@ export const debt: FinanceWorkspaceState['debts'][number] = {
   balance: '32000.00',
   interestRate: '7.25',
   currency: 'CAD',
-  maturityDate: '2026-11-30',
+  maturityDate: localDatePlusDaysISO(45),
   /* Covenant + notice columns exist since the debts table shipped but were
      never rendered — the fixture exercises them on the Treasury tab, and
-     the near maturity exercises the "maturing soon" marker. */
+     the rolling near maturity exercises the "maturing soon" marker without
+     going stale. */
   noticePeriod: '60 days',
   covenantRef: 'DSC ≥ 1.25×',
   status: 'active',

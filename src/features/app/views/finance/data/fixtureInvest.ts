@@ -160,7 +160,7 @@ export const dealAcquisition: FinanceWorkspaceState['deals'][number] = {
   counterparty: 'Verdun Freight Lines Ltd.',
   value: '850000.00',
   currency: 'CAD',
-  targetDate: '2026-11-30',
+  targetDate: daysFromNow(45),
   owner: 'Martin Constantineau',
   notes: bi(
     'Fleet overlaps the QC corridor; diligence focused on contracts and equipment liens.',
@@ -180,7 +180,7 @@ export const dealInvestment: FinanceWorkspaceState['deals'][number] = {
   counterparty: 'Great Lakes Cold Storage Inc.',
   value: '250000.00',
   currency: 'CAD',
-  targetDate: '2026-12-15',
+  targetDate: daysFromNow(30),
   owner: 'Martin Constantineau',
   notes: bi(
     'Term sheet circulated; board approval needed before signature.',

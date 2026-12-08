@@ -163,7 +163,7 @@ describe('FinanceView', () => {
     // Covenant + notice columns render together on the terms line.
     expect(screen.getByText(/Covenant: DSC ≥ 1\.25×/)).toBeInTheDocument()
     expect(screen.getByText(/Notice period: 60 days/)).toBeInTheDocument()
-    // The fixture matures 2026-11-30 — inside the 90-day window.
+    // The fixture maturity rolls forward inside the 90-day window.
     expect(screen.getByText('Maturing soon')).toBeInTheDocument()
   })
 

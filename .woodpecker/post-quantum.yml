@@ -1,0 +1,15 @@
+# Post-quantum TLS verification — proves the production web edge and the
+# first-party Supabase API edge can complete a hybrid-only X25519MLKEM768
+# TLS 1.3 handshake. Network-bound and provider-dependent, so it is a
+# cron/manual early-warning pipeline rather than a push/PR gate.
+# Register a weekly cron in Woodpecker server settings for this repo/branch.
+
+when:
+  - event: cron
+  - event: manual
+
+steps:
+  post-quantum-tls:
+    image: node:24
+    commands:
+      - npm run check:post-quantum
