@@ -91,14 +91,24 @@ function connectHybridOnly(host) {
 
 async function verifyTarget({ label, host }) {
   const result = await connectHybridOnly(host)
-  const groupName = result.ephemeral?.name
+  const reportedGroupName = result.ephemeral?.name
   if (result.protocol !== 'TLSv1.3') {
     throw new Error(`expected TLSv1.3, negotiated ${result.protocol ?? 'unknown'}`)
   }
-  if (groupName !== HYBRID_GROUP) {
-    throw new Error(`expected ${HYBRID_GROUP}, negotiated ${groupName ?? 'unknown group'}`)
+  // Some Node releases leave the group unset in getEphemeralKeyInfo() after a
+  // successful TLS 1.3 hybrid handshake. `ecdhCurve` above is a single-group
+  // offer, so the successful handshake is still the proof; reject only a
+  // contradictory group report.
+  if (reportedGroupName && reportedGroupName !== HYBRID_GROUP) {
+    throw new Error(`expected ${HYBRID_GROUP}, negotiated ${reportedGroupName}`)
   }
-  return { label, host, protocol: result.protocol, groupName, cipher: result.cipher?.name }
+  return {
+    label,
+    host,
+    protocol: result.protocol,
+    groupName: reportedGroupName ?? `${HYBRID_GROUP} (inferred from single-group offer)`,
+    cipher: result.cipher?.name,
+  }
 }
 
 if (!opensslSupportsHybridTls()) {
